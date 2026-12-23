@@ -1,5 +1,5 @@
 export function sleep(msec: number) {
-  return new Promise(resolve => setTimeout(resolve, msec));
+  return new Promise((resolve) => setTimeout(resolve, msec));
 }
 
 export async function deliver(deviceNames: string[]) {
@@ -8,7 +8,11 @@ export async function deliver(deviceNames: string[]) {
   if (!btns) return;
 
   // 「デバイスからの配信または削除」ボタンを取得
-  const deliverBtns = Array.from(btns).filter((btn) => btn.getAttribute("id")?.match(/^DELIVER_OR_REMOVE_FROM_DEVICE_ACTION_([\dA-Z]+)$/));
+  const deliverBtns = Array.from(btns).filter((btn) =>
+    btn
+      .getAttribute("id")
+      ?.match(/^DELIVER_OR_REMOVE_FROM_DEVICE_ACTION_([\dA-Z]+)$/),
+  );
   if (!deliverBtns) return;
 
   for (const deliverBtn of deliverBtns) {
@@ -16,7 +20,9 @@ export async function deliver(deviceNames: string[]) {
     (deliverBtn as HTMLElement).click();
 
     // デバイス選択ダイアログを取得
-    const bookId = deliverBtn.getAttribute("id")?.match(/^DELIVER_OR_REMOVE_FROM_DEVICE_ACTION_([\dA-Z]+)$/)?.[1];
+    const bookId = deliverBtn
+      .getAttribute("id")
+      ?.match(/^DELIVER_OR_REMOVE_FROM_DEVICE_ACTION_([\dA-Z]+)$/)?.[1];
     if (!bookId) return;
     const dialogId = `deliver_to_device_list_${bookId}`;
     const dialog = document.getElementById(dialogId);
@@ -37,16 +43,20 @@ export async function deliver(deviceNames: string[]) {
         input.click();
         isChanged = true;
       }
-    })
+    });
 
-    await sleep(2000)
+    await sleep(2000);
 
     // 変更を反映
     if (isChanged) {
-      const submitBtn = document.getElementById(`DELIVER_OR_REMOVE_FROM_DEVICE_ACTION_${bookId}_CONFIRM`);
+      const submitBtn = document.getElementById(
+        `DELIVER_OR_REMOVE_FROM_DEVICE_ACTION_${bookId}_CONFIRM`,
+      );
       (submitBtn as HTMLElement).click();
     } else {
-      const cancelBtn = document.getElementById(`DELIVER_OR_REMOVE_FROM_DEVICE_ACTION_${bookId}_CANCEL`);
+      const cancelBtn = document.getElementById(
+        `DELIVER_OR_REMOVE_FROM_DEVICE_ACTION_${bookId}_CANCEL`,
+      );
       (cancelBtn as HTMLElement).click();
     }
 

@@ -8,7 +8,9 @@ async function main() {
     const titleDom = document.getElementById("content-page-title");
     if (!titleDom) return;
 
-    const manageKindleDevices = JSON.parse(localStorage.getItem("kindle_device_manager") || "[]");
+    const manageKindleDevices = JSON.parse(
+      localStorage.getItem("kindle_device_manager") || "[]",
+    );
 
     // 選択デバイス数が1以上ならダウンロード処理を実行
     if (manageKindleDevices.length) {
@@ -34,11 +36,14 @@ async function main() {
       const nextPage = Number(page) + 1;
       const pagenation = document.getElementById(`page-${nextPage}`);
       if (pagenation) {
-        const nextPageUrl = url.toString().replace(`pageNumber=${page}`, `pageNumber=${nextPage}`);
+        const nextPageUrl = url
+          .toString()
+          .replace(`pageNumber=${page}`, `pageNumber=${nextPage}`);
         window.location.href = nextPageUrl;
       } else {
         localStorage.removeItem("kindle_device_manager");
-        window.location.href = "https://www.amazon.co.jp/hz/mycd/digital-console/contentlist/booksAll/dateDsc/"
+        window.location.href =
+          "https://www.amazon.co.jp/hz/mycd/digital-console/contentlist/booksAll/dateDsc/";
       }
     } else {
       createDeviceForm(titleDom);
