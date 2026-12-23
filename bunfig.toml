@@ -1,0 +1,3 @@
+[fmt]
+# renovate.json5 is distributed by Terraform. The other patterns were not formatted before either.
+ignorePatterns = ["renovate.json", "renovate.json5", "**/*.md", ".github/**"]
